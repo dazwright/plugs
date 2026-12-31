@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plugs — Studio UI Preview</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #08080a;
+      color: #e8e8ed;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono-tech {
+      font-family: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .studio-scroll::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    .studio-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .studio-scroll::-webkit-scrollbar-thumb {
+      background: #23232a;
+      border-radius: 4px;
+    }
+    .studio-scroll::-webkit-scrollbar-thumb:hover {
+      background: #343440;
+    }
+    .rack-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.028) 0%, rgba(255,255,255,0.0) 100%), #111114;
+      border: 1px solid #25252c;
+      transition: background 140ms ease, border-color 140ms ease, transform 120ms ease;
+    }
+    .rack-card:hover {
+      background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.0) 100%), #17171c;
+      border-color: #343440;
+    }
+    .rack-card.selected {
+      background: linear-gradient(135deg, #1a3ee8 0%, #2f2ac8 100%);
+      border-color: #466eff;
+      box-shadow: 0 6px 22px rgba(26, 62, 232, 0.25);
+    }
+    .hw-btn {
+      background: #16161a;
+      border: 1px solid #2c2c34;
+      color: #e8e8ed;
+      border-radius: 5px;
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+    .hw-btn:hover {
+      background: #1e1e24;
+      border-color: #3b3b46;
+    }
+    .hw-btn-primary {
+      background: #4b55f6;
+      border: 1px solid #636cff;
+      color: #ffffff;
+      border-radius: 5px;
+    }
+    .hw-btn-primary:hover {
+      background: #3d47e8;
+    }
+    .hw-btn-danger {
+      background: #381113;
+      border: 1px solid #7d282c;
+      color: #f06b6b;
+      border-radius: 5px;
+    }
+    .hw-btn-danger:hover {
+      background: #4a1619;
+      border-color: #9e3238;
+    }
+    .fieldset-box {
+      position: relative;
+      background: #09090b;
+      border: 1px solid #25252c;
+      border-radius: 4px;
+      padding: 18px 14px 14px 14px;
+      margin-top: 10px;
+    }
+    .fieldset-legend {
+      position: absolute;
+      top: -10px;
+      left: 10px;
+      background: #09090b;
+      border: 1px solid #25252c;
+      border-radius: 3px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e8e8ed;
+    }
+    .led-dot {
+      display: inline-block;
+      border-radius: 9999px;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.55);
+    }
+    .led-amber {
+      background: #f59e0b;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.8), inset 0 0 2px rgba(255,255,255,0.45);
+    }
+    .led-green {
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.75), inset 0 0 2px rgba(255,255,255,0.4);
+    }
+    .led-red {
+      background: #ff3b30;
+      box-shadow: 0 0 8px rgba(255, 59, 48, 0.85), inset 0 0 2px rgba(255,255,255,0.45);
+    }
+    .led-blue {
+      background: #2b8ae2;
+      box-shadow: 0 0 8px rgba(43, 138, 226, 0.75);
+    }
+    .led-off {
+      background: #27272d;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.8);
+    }
+    .studio-select {
+      background: #050507;
+      border: 1px solid #25252c;
+      color: #e8e8ed;
+      border-radius: 5px;
+      font-size: 12px;
+      padding: 4px 24px 4px 10px;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%238f8f99' d='M1 1l4 4 4-4' stroke='%238f8f99' stroke-width='1.3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+      cursor: pointer;
+    }
+    .studio-select:focus {
+      outline: none;
+      border-color: #466eff;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-fast {
+      animation: spin 0.75s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-[#08080a] text-[#e8e8ed] select-none">
+
+  <!-- Main macOS Studio Window Frame -->
+  <div id="appShell" class="w-full min-h-screen flex flex-col bg-[#0c0c0e]">
+
+    <!-- Top Workspace Row (Sidebar + Main Area) -->
+    <div class="flex flex-1 min-h-0 relative overflow-hidden">
+
+      <!-- Mobile Sidebar Backdrop -->
+      <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/70 z-30 md:hidden" onclick="toggleMobileSidebar(false)"></div>
+
+      <!-- LEFT SIDEBAR (#121214) -->
+      <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-[238px] shrink-0 bg-[#121214] border-r border-[#1e1e24] flex flex-col transform -translate-x-full md:translate-x-0 transition-transform duration-150">
+        <!-- macOS Traffic Lights + UK Plug Brand Lockup -->
+        <div class="px-4 pt-3.5 pb-3.5">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-[#ff5f57] border border-black/30"></span>
+              <span class="w-3 h-3 rounded-full bg-[#febc2e] border border-black/30"></span>
+              <span class="w-3 h-3 rounded-full bg-[#28c840] border border-black/30"></span>
+            </div>
+            <button class="md:hidden text-[#8f8f99] hover:text-white text-xs px-1.5 py-0.5" onclick="toggleMobileSidebar(false)">✕</button>
+          </div>
+
+          <!-- Brand Logo Button (Click to inspect UK Plug Icon) -->
+          <button onclick="openModal('logoModal')" title="Click to inspect UK 3-pin electrical plug macOS icon" class="flex items-center gap-2.5 group w-full text-left focus:outline-none">
+            <span id="sidebarLogoSlot" class="shrink-0 transition-transform group-hover:scale-105"></span>
+            <div class="min-w-0">
+              <div class="text-[16px] font-extrabold tracking-[0.12em] text-[#e8e8ed] leading-none">PLUGS</div>
+              <div class="text-[10px] font-mono-tech text-[#5d5d67] mt-1 tracking-wider uppercase">Audio Utility</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Scrollable Navigation -->
+        <nav id="sidebarNav" class="flex-1 overflow-y-auto studio-scroll px-2 pb-3 space-y-0.5 text-xs"></nav>
+
+        <!-- Bottom Pinned Settings & Version -->
+        <div class="border-t border-[#1e1e24] px-4 py-3 flex items-center justify-between text-xs">
+          <button onclick="openModal('settingsModal')" class="flex items-center gap-2 text-[#8f8f99] hover:text-[#e8e8ed] transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span class="font-medium">Settings</span>
+          </button>
+          <span class="font-mono-tech text-[#5d5d67]">v1.0.0</span>
+        </div>
+      </aside>
+
+      <!-- RIGHT WORKSPACE -->
+      <div class="flex-1 flex flex-col min-w-0 bg-[#0c0c0e]">
+
+        <!-- TOP SEARCH & UTILITY BAR (#101013) -->
+        <header class="bg-[#101013] border-b border-[#1e1e24] px-4 py-2.5 flex flex-wrap items-center gap-3 justify-between">
+          <div class="flex items-center gap-2.5 flex-1 min-w-[220px] max-w-[500px]">
+            <!-- Mobile menu toggle -->
+            <button onclick="toggleMobileSidebar(true)" class="md:hidden hw-btn px-2 py-1.5 text-xs" aria-label="Open navigation">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            </button>
+
+            <!-- Recessed Scoped Search Bar (#050507) -->
+            <div class="flex items-center flex-1 h-8 bg-[#050507] border border-[#1e1e24] rounded-[6px] focus-within:border-[#3b47a8] overflow-hidden">
+              <select id="searchScope" onchange="onSearchChange()" class="bg-[#050507] text-[#e8e8ed] text-xs font-medium pl-2.5 pr-6 h-full border-r border-[#1e1e24] appearance-none cursor-pointer focus:outline-none" style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238f8f99' stroke-width='1.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E&quot;);background-repeat:no-repeat;background-position:right 7px center;">
+                <option value="all">All</option>
+                <option value="name">Name</option>
+                <option value="vendor">Vendor</option>
+                <option value="function">Function</option>
+                <option value="format">Format</option>
+              </select>
+              <div class="flex items-center flex-1 px-2.5 gap-2 min-w-0">
+                <svg class="w-3.5 h-3.5 text-[#5d5d67] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input id="searchInput" oninput="onSearchChange()" type="text" placeholder="Search plugins, developers, paths..." class="bg-transparent text-xs text-[#e8e8ed] placeholder-[#5d5d67] w-full focus:outline-none min-w-0" />
+                <button id="clearSearchBtn" onclick="clearSearch()" class="hidden text-[#2b8ae2] hover:text-white text-xs font-bold px-1">✕</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hardware Action Buttons (Zero AI Sparkles) -->
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="rescanBtn" onclick="simulateRescan()" class="hw-btn px-3 py-1.5 text-xs font-medium flex items-center gap-1.5">
+              <span id="rescanSpinner" class="hidden w-3 h-3 border-2 border-[#8f8f99] border-t-white rounded-full animate-spin-fast"></span>
+              <span>Rescan</span>
+            </button>
+            <button id="updatesBtn" onclick="simulateCheckUpdates()" class="hw-btn px-3 py-1.5 text-xs font-medium flex items-center gap-1.5">
+              <span id="updatesSpinner" class="hidden w-3 h-3 border-2 border-[#8f8f99] border-t-white rounded-full animate-spin-fast"></span>
+              <span>Check Updates</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- MAIN BODY: PLUGIN GRID/LIST + SLIDE-OVER INSPECTOR -->
+        <div class="flex-1 flex min-h-0 relative overflow-hidden">
+
+          <!-- CENTER CANVAS (#0C0C0E) -->
+          <main class="flex-1 flex flex-col min-w-0 overflow-hidden bg-[#0c0c0e]">
+            <!-- View Heading + Group / Sort / Grid-List Controls -->
+            <div class="px-5 pt-4 pb-3 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-baseline gap-2.5 min-w-0">
+                <h1 id="viewTitle" class="text-[20px] font-extrabold tracking-tight text-[#e8e8ed] truncate">All Plugins</h1>
+                <span id="viewCount" class="font-mono-tech text-xs text-[#5d5d67]">[18]</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <label class="flex items-center gap-1.5 text-xs text-[#5d5d67]">
+                  <span>Group:</span>
+                  <select id="groupSelect" onchange="render()" class="studio-select">
+                    <option value="manufacturer">Manufacturer</option>
+                    <option value="function">Function</option>
+                    <option value="format">Format</option>
+                    <option value="none">None</option>
+                  </select>
+                </label>
+
+                <label class="flex items-center gap-1.5 text-xs text-[#5d5d67]">
+                  <span>Sort:</span>
+                  <select id="sortSelect" onchange="render()" class="studio-select">
+                    <option value="name">Name</option>
+                    <option value="vendor">Vendor</option>
+                    <option value="function">Function</option>
+                    <option value="status">Update Status</option>
+                    <option value="size">Size</option>
+                  </select>
+                </label>
+
+                <!-- Grid / List Segmented Hardware Toggle -->
+                <div class="flex items-center border border-[#25252c] rounded-[5px] overflow-hidden bg-[#050507]">
+                  <button id="btnGridView" onclick="setViewMode('grid')" title="Rack Grid View (⌘1)" class="w-7 h-[26px] flex items-center justify-center transition-colors">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor">
+                      <rect x="2" y="2" width="5" height="5" rx="1"/>
+                      <rect x="9" y="2" width="5" height="5" rx="1"/>
+                      <rect x="2" y="9" width="5" height="5" rx="1"/>
+                      <rect x="9" y="9" width="5" height="5" rx="1"/>
+                    </svg>
+                  </button>
+                  <div class="w-px h-[26px] bg-[#25252c]"></div>
+                  <button id="btnListView" onclick="setViewMode('list')" title="Compact List View (⌘2)" class="w-7 h-[26px] flex items-center justify-center transition-colors">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                      <path d="M3 4h10M3 8h10M3 12h10"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scrollable Plugin Rack Grid / List -->
+            <div id="pluginCanvas" class="flex-1 overflow-y-auto studio-scroll px-5 pb-6 space-y-5"></div>
+          </main>
+
+          <!-- RIGHT INSPECTOR DRAWER (#09090B) -->
+          <aside id="inspectorPanel" class="hidden fixed lg:static inset-y-0 right-0 z-30 w-full max-w-[380px] lg:w-[368px] shrink-0 bg-[#09090b] border-l border-[#1e1e24] overflow-y-auto studio-scroll p-5"></aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM HARDWARE STATUS BAR -->
+    <footer class="bg-[#09090b] border-t border-[#1e1e24] px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono-tech">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="footerLed" class="led-dot led-green w-1.5 h-1.5 shrink-0"></span>
+        <span id="footerStatus" class="text-[#8f8f99] truncate">Ready — 18 plugins indexed across Main Library, User Library &amp; Studio SSD</span>
+      </div>
+      <div class="flex items-center gap-4 shrink-0">
+        <button onclick="toggleExternalDrive()" title="Click to toggle external drive mount state" class="flex items-center gap-1.5 hover:text-white transition-colors">
+          <span id="driveFooterLed" class="led-dot led-green w-1.5 h-1.5"></span>
+          <span id="driveFooterLabel" class="text-[#e8e8ed]">Studio SSD</span>
+        </button>
+        <span id="footerTotals" class="text-[#5d5d67]">18 PLUGINS • 42 FILES</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL: SAFE DEEP REMOVAL -->
+  <div id="uninstallModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="w-full max-w-[640px] bg-[#0c0c0e] border border-[#25252c] rounded-[6px] overflow-hidden shadow-2xl">
+      <div class="bg-[#121214] border-b border-[#1e1e24] px-5 py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="uninstallLogoSlot"></span>
+          <div>
+            <h2 id="uninstallTitle" class="text-sm font-extrabold tracking-wide text-[#e8e8ed]">REMOVE ECHOBOY</h2>
+            <p class="text-xs font-mono-tech text-[#8f8f99] mt-0.5">Items move safely to macOS Trash — nothing is permanently deleted.</p>
+          </div>
+        </div>
+        <button onclick="closeModal('uninstallModal')" class="text-[#2b8ae2] hover:text-white text-sm font-bold px-2 py-1">✕</button>
+      </div>
+      <div id="uninstallBody" class="p-5 max-h-[55vh] overflow-y-auto studio-scroll space-y-4"></div>
+      <div class="bg-[#121214] border-t border-[#1e1e24] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div id="uninstallSummary" class="text-xs font-mono-tech text-[#e8e8ed]"></div>
+        <div class="flex items-center gap-2">
+          <button onclick="closeModal('uninstallModal')" class="hw-btn px-3 py-1.5 text-xs font-medium">Cancel</button>
+          <button onclick="executeUninstall()" class="hw-btn-danger px-3.5 py-1.5 text-xs font-semibold">Move to Trash</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SETTINGS -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="w-full max-w-[560px] bg-[#0c0c0e] border border-[#25252c] rounded-[6px] overflow-hidden shadow-2xl">
+      <div class="bg-[#121214] border-b border-[#1e1e24] px-5 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span id="settingsLogoSlot"></span>
+          <div>
+            <div class="text-xs font-extrabold tracking-[0.08em] text-[#e8e8ed]">PLUGS SETTINGS</div>
+            <div class="text-[11px] font-mono-tech text-[#5d5d67]">Audio Plugin Utility • v1.0.0</div>
+          </div>
+        </div>
+        <button onclick="closeModal('settingsModal')" class="text-[#2b8ae2] hover:text-white text-sm font-bold px-2 py-1">✕</button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex border-b border-[#1e1e24] bg-[#101013] px-4 text-xs">
+        <button onclick="setSettingsTab('drives')" id="tab-drives" class="px-3 py-2.5 border-b-2 font-medium">Drives &amp; Libraries</button>
+        <button onclick="setSettingsTab('lookup')" id="tab-lookup" class="px-3 py-2.5 border-b-2 font-medium">Metadata &amp; Lookup</button>
+        <button onclick="setSettingsTab('hubs')" id="tab-hubs" class="px-3 py-2.5 border-b-2 font-medium">Vendor Hubs</button>
+      </div>
+
+      <div id="settingsTabBody" class="p-5 space-y-4 text-xs max-h-[55vh] overflow-y-auto studio-scroll"></div>
+
+      <div class="bg-[#121214] border-t border-[#1e1e24] px-5 py-3 flex justify-end">
+        <button onclick="closeModal('settingsModal')" class="hw-btn px-4 py-1.5 text-xs font-medium">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: UK PLUG ICON INSPECTOR -->
+  <div id="logoModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="w-full max-w-[420px] bg-[#0c0c0e] border border-[#25252c] rounded-[6px] overflow-hidden shadow-2xl">
+      <div class="bg-[#121214] border-b border-[#1e1e24] px-5 py-3 flex items-center justify-between">
+        <span class="text-xs font-extrabold tracking-[0.08em] uppercase">UK Type G (BS 1363) Brand Mark</span>
+        <button onclick="closeModal('logoModal')" class="text-[#2b8ae2] hover:text-white text-sm font-bold px-1.5">✕</button>
+      </div>
+      <div class="p-6 flex flex-col items-center text-center gap-4">
+        <div id="largeLogoSlot" class="p-5 rounded-xl bg-[#050507] border border-[#1e1e24]"></div>
+        <div class="space-y-1.5">
+          <div class="text-sm font-bold text-[#e8e8ed]">Plugs macOS Hardware Icon</div>
+          <p class="text-xs font-mono-tech text-[#8f8f99] leading-relaxed">
+            Anodized dark aluminum squircle with precision-milled BS 1363 inverted-T recess, satin champagne-metal Earth / Live / Neutral rectangular prongs, and warm studio status LED.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 pt-1">
+          <span class="text-xs font-mono-tech text-[#5d5d67]">Vector sizes:</span>
+          <span id="logoSizesPreview" class="flex items-end gap-2.5"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-10 right-5 z-50 bg-[#16161a] border border-[#343440] text-[#e8e8ed] text-xs font-mono-tech px-3.5 py-2 rounded-[5px] shadow-xl"></div>
+
+<script>
+// ==================== UK TYPE G 3-PIN PLUG SVG GENERATOR ====================
+function renderUKPlugSVG(size = 28, detailed = false) {
+  const id = 'ukp_' + Math.random().toString(36).slice(2, 8);
+  const screws = detailed ? `
+    <g opacity="0.85">
+      <circle cx="41" cy="56.5" r="1.9" fill="#18181c" stroke="#060608" stroke-width="0.6"/>
+      <line x1="39.8" y1="57.7" x2="42.2" y2="55.3" stroke="#040406" stroke-width="0.7"/>
+      <circle cx="59" cy="56.5" r="1.9" fill="#18181c" stroke="#060608" stroke-width="0.6"/>
+      <line x1="57.8" y1="57.7" x2="60.2" y2="55.3" stroke="#040406" stroke-width="0.7"/>
+    </g>` : '';
+
+  const recess = detailed ? `
+    <path d="M 41 21 Q 41 18 44 18 L 56 18 Q 59 18 59 21 L 59 50 Q 59 53 62 53 L 78 53 Q 81 53 81 56 L 81 74 Q 81 77 78 77 L 22 77 Q 19 77 19 74 L 19 56 Q 19 53 22 53 L 38 53 Q 41 53 41 50 Z"
+      fill="#101013" stroke="rgba(255,255,255,0.10)" stroke-width="0.9"/>` : '';
+
+  return `
+  <svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Plugs UK 3-pin electrical plug logo">
+    <defs>
+      <linearGradient id="${id}_chassis" x1="12" y1="8" x2="88" y2="94" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#2a2a30"/>
+        <stop offset="48%" stop-color="#19191e"/>
+        <stop offset="100%" stop-color="#0d0d10"/>
+      </linearGradient>
+      <linearGradient id="${id}_rim" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="rgba(255,255,255,0.34)"/>
+        <stop offset="50%" stop-color="rgba(255,255,255,0.08)"/>
+        <stop offset="100%" stop-color="rgba(255,255,255,0.14)"/>
+      </linearGradient>
+      <linearGradient id="${id}_pin" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ebe6dc"/>
+        <stop offset="52%" stop-color="#bfb9ae"/>
+        <stop offset="100%" stop-color="#878279"/>
+      </linearGradient>
+      <radialGradient id="${id}_led" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ff6b4a"/>
+        <stop offset="55%" stop-color="#ff3b30"/>
+        <stop offset="100%" stop-color="#ff3b30" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Anodized squircle chassis -->
+    <rect x="3" y="3" width="94" height="94" rx="22" fill="url(#${id}_chassis)" stroke="url(#${id}_rim)" stroke-width="2.2"/>
+    <rect x="5.5" y="5.5" width="89" height="89" rx="19.5" stroke="rgba(0,0,0,0.65)" stroke-width="1.2"/>
+
+    ${recess}
+    ${screws}
+
+    <!-- Top vertical rectangular Earth pin (BS 1363) -->
+    <rect x="42.5" y="21.5" width="15" height="26.5" rx="3" fill="#060608"/>
+    <rect x="44.8" y="23.8" width="10.4" height="21.8" rx="1.6" fill="url(#${id}_pin)" stroke="rgba(255,255,255,0.35)" stroke-width="0.7"/>
+
+    <!-- Bottom-left horizontal rectangular Neutral pin -->
+    <rect x="21.5" y="58.5" width="24" height="14.5" rx="3" fill="#060608"/>
+    <rect x="23.8" y="60.8" width="19.4" height="9.9" rx="1.6" fill="url(#${id}_pin)" stroke="rgba(255,255,255,0.35)" stroke-width="0.7"/>
+
+    <!-- Bottom-right horizontal rectangular Live pin -->
+    <rect x="54.5" y="58.5" width="24" height="14.5" rx="3" fill="#060608"/>
+    <rect x="56.8" y="60.8" width="19.4" height="9.9" rx="1.6" fill="url(#${id}_pin)" stroke="rgba(255,255,255,0.35)" stroke-width="0.7"/>
+
+    <!-- Subtle warm studio LED top-right -->
+    <circle cx="79" cy="21" r="7.5" fill="url(#${id}_led)" opacity="0.65"/>
+    <circle cx="79" cy="21" r="3.2" fill="#ff4d38"/>
+    <circle cx="79" cy="21" r="1.4" fill="#ffd9c7"/>
+  </svg>`;
+}
+
+// ==================== INITIAL DATASET ====================
+const ALL_FUNCTIONS = [
+  "Delay", "Reverb", "Filter", "EQ", "Dynamics", "Distortion",
+  "Modulation", "Synthesizer", "Sampler", "Sequencer / Arp", "Uncategorized"
+];
+
+const ALL_FORMATS = ["AU", "VST3", "VST2", "Standalone", "CLAP"];
+
+let state = {
+  filter: { type: "all", value: null },
+  viewMode: "grid",
+  selectedId: "echoboy",
+  externalDriveConnected: true,
+  settingsTab: "drives",
+  uninstallTargetId: null,
+  plugins: [
+    {
+      id: "echoboy",
+      name: "EchoBoy",
+      vendor: "Soundtoys",
+      functionType: "Delay",
+      version: "5.4.2",
+      updateStatus: "update",
+      latestVersion: "5.5.0",
+      hubApp: "Soundtoys Hub",
+      hubInstalled: true,
+      arch: "Universal (arm64 / x86_64)",
+      installedDate: "Mar 12, 2025",
+      updatedDate: "Dec 14, 2026",
+      sizeMB: 214,
+      summary: "Analog tape, BBD, and studio echo delay engine with 30 vintage styles.",
+      bundleId: "com.soundtoys.vst3.EchoBoy",
+      website: "soundtoys.com",
+      source: "Built-in Catalog",
+      tags: ["DELAY", "ANALOG EMU", "FAVE", "MAIN LIBRARY"],
+      installations: [
+        { format: "AU", scope: "Main Library", path: "/Library/Audio/Plug-Ins/Components/EchoBoy.component", sizeMB: 72 },
+        { format: "VST3", scope: "Main Library", path: "/Library/Audio/Plug-Ins/VST3/EchoBoy.vst3", sizeMB: 74 },
+        { format: "VST2", scope: "Main Library", path: "/Library/Audio/Plug-Ins/VST/EchoBoy.vst", sizeMB: 68 }
+      ]
+    },
+    {
+      id: "decapitator",
+      name: "Decapitator",
+      vendor: "Soundtoys",
+      functionType: "Distortion",
+      version: "5.4.3",
+      updateStatus: "unchecked",
+      latestVersion: null,
+      hubApp: "Soundtoys Hub",
+      hubInstalled: true,
+      arch: "Universal (arm64 / x86_64)",
+      installedDate: "Mar 12, 2025",
+      updatedDate: "Nov 02, 2026",
+      sizeMB: 186,
+      summary: "Five-mode analog hardware saturator modeled after classic studio preamps and consoles.",
+      bundleId: "com.soundtoys.vst3.Decapitator",
+      website: "soundtoys.com",
+      source: "Built-in Catalog",
+      tags: ["DISTORTION", "ANALOG EMU", "MAIN LIBRARY"],
+      installations: [
+        { format: "AU", scope: "Main Library", path: "/Library/Audio/Plug-Ins/Components/Decapitator.component", sizeMB: 64 },
+        { format: "VST3", scope: "Main Library", path: "/Library/Audio/Plug-Ins/VST3/Decapitator.vst3", sizeMB: 64 },
+        { format: "VST2", scope: "Main Library", path: "/Library/Audio/Plug-Ins/VST/Decapitator.vst", sizeMB: 58 }
+      ]
+    },
+    {
+      id: "microshift",
+      name: "MicroShift",
+      vendor: "Soundtoys",
+      functionType: "Modulation",
+      version: "5.4.3",
+      updateStatus: "upToDate",
+      latestVersion: "5.4.3",
+      hubApp: "Soundtoys Hub",
+      hubInstalled: true,
+      arch: "Universal (arm64 / x86_64)",
+      installedDate: "Mar 12, 2025",
+      updatedDate: "Nov 02, 2026",
+      sizeMB: 124,
+      summary: "Classic pitch-shifted stereo widener inspired by iconic studio hardware harmonizers.",
+      bundleId: "com.soundtoys.vst3.MicroShift",
+      website: "soundtoys.com",
+      source: "Built-in Catalog",
+      tags: ["MODULATION", "STEREO", "MAIN LIBRARY"],
+      installations: [
+        { format: "AU", scope: "Main Library", path: "/Library/Audio/Plug-Ins/Components/MicroShift.component", sizeMB: 62 },
+        { format: "VST3", scope: "Main Library", path: "/Library/Audio/Plug-Ins/VST3/MicroShift.vst3", sizeMB: 62 }
+      ]
+    },
+    {
+      id: "bleass-delay",
+      name: "BLEASS Delay",
+      vendor: "BLEASS",
+      functionType: "Delay",
+      version: "2.2.1",
+      updateStatus: "upToDate",
+      latestVersion: "2.2.1",
+      hubApp: "BLEASS Manager",
+      hubInstalled: true,
+      arch: "Universal (arm64 / x86_64)",
+      installedDate: "Jan 18, 2026",
+      updatedDate: "Dec 01, 2026",
+      sizeMB: 48,
+      summary: "Precision stereo delay with built-in frequency shifter, filter bank, and ping-pong routing.",
+      bundleId: "com.bleass.delay",
+      website: "bleass.com",
+      source: "Bundle Metadata",
+      tags: ["DELAY", "CREATIVE FX", "MAIN LIBRARY"],
+      installations: [
+        { format: "AU", scope: "Main Library", path: "/Library/Audio/Plug-Ins/Components/BLEASS Delay.component", sizeMB: 24 },
+        { format: "VST3", scope: "Main Library", path: "/Library/Audio/Plug-Ins/VST3/BLEASS Delay.vst3", sizeMB: 24 }
+      ]
+    },
+    {
+      id: "bleass-filter",
+      name: "BLEASS Filter",
+      vendor: "BLEASS",
+      functionType: "Filter",
+      version: "1.4.0",
+      updateStatus: "unchecked",
+      latestVersion: null,
+      hubApp: "BLEASS Manager",
+      hubInstalled: true,
+      arch: "Universal (arm64 / x86_64)",
+      installedDate: "Jan 18, 2026",
+      updatedDate: "Sep 19, 2026",
+      sizeMB: 42,
+      summary: "Dual-stage resonant studio filter with envelope follower and synced LFO modulation.",
+      bundleId: "com.bleass.filter",
+      website: "bleass.com",
+      source: "Bundle Metadata",
+      tags: ["FILTER", "MAIN LIBRARY"],
+      installations: [
+        { format: "AU", scope: "Main Library", path: "/Library/Audio/Plug-Ins/Components/BLEASS Filter.component", sizeMB: 21 },
+        { format: "VST3", scope: "Main Library", path: "/Library/Audio/Plug-Ins/VST3/BLEASS Filter.vst3", sizeMB: 21 }
+      ]
+    },
+    {
+      id: "bleass-arpeggiator",
+      name: "BLEASS Arpeggiator",
+      vendor: "BLEASS",
+      functionType: "Sequencer / Arp",
+      version: "1.3.2",
+      updateStatus: "upToDate",
+      latestVersion: "1.3.2",
+      hubApp: "BLEASS Manager",
+      hubInstalled: true,
+      arch: "Universal (arm64 / x86_64)",
+      installedDate: "Feb 04, 2026",
+      updatedDate: "Oct 12, 2026",
+      sizeMB: 56,
+      summary: "Polyrhythmic MIDI arpeggiator with XY pad modulation and built-in FM synth voice.",
+      bundleId: "com.bleass.arpeggiator",
+      website: "bleass.com",
+      source: "Built-in Catalog",
+      tags: ["SEQUENCER", "MIDI", "USER LIBRARY"],
+      installations: [
+        { format: "AU", scope: "User Library", path: "~/Library/Audio/Plug-Ins/Components/BLEASS Arpeggiator.component", sizeMB: 28 },
+        { format: "VST3", scope: "User Library", path: "~/Library/Audio/Plug-Ins/VST3/BLEASS Arpeggiator.vst3", sizeMB: 28 }
+      ]
+    },
+    {
+      id: "pro-q-3",
+      name: "Pro-Q 3",
+      vendor: "FabFilter",
+      functionType: "EQ",
+      version: "3.24",
+      updateStatus: "error",
+      latestVersion: null,
+      hubApp: null,
+      hubInstalled: false,
+      arch: "Universal (arm64 / x86_64)",
+      installedDate: "Aug 20, 2024",
+      updatedDate: "Jul 09, 2026",
+      sizeMB: 138,
+      summary: "24-band surgical dynamic equalizer with natural/linear phase modes and spectrum grab.",
+      bundleId: "com.fabfilter.Pro-Q.3",
+      website: "fabfilter.com",
+      source: "Bundle Metadata",
+      tags: ["EQ", "MIXING", "FAVE", "MAIN LIBRARY"],
+      installations: [
+        { format: "AU", scope: "Main Library", path: "/Library/Audio/Plug-Ins/Components/FabFilter Pro-Q 3.component", sizeMB: 46 },
+        { format: "VST3", scope: "Main Library", path: "/Library/Audio/Plug-Ins/VST3/FabFilter Pro-Q 3.vst3", sizeMB: 46 },
+        { format: "CLAP", scope: "Main Library", path: "/Library/Audio/Plug-Ins/CLAP/FabFilter Pro-Q 3.clap", sizeMB: 46 }
+      ]
+    },
+    {
+      id: "pro-l-2",
+      name: "Pro-L 2",
+      vendor: "FabFilter",
+      functionType: "Dynamics",
+      version: "2.22",
+      updateStatus: "unchecked",
+      latestVersion: null,
+      hubApp: null,
+      hubInstalled: false,
+      arch: "Universal (arm64 / x86_64)",
+      installedDate: "Aug 20, 2024",
+      updatedDate: "Jul 09, 2026",
+      sizeMB: 92,
+      summary: "True-peak mastering limiter with 8 limiting algorithms and ITU/EBU loudness metering.",
+      bundleId: "com.fabfilter.Pro-L.2",
+      website: "fabfilter.com",
+      source: "Bundle Metadata",
+      tags: ["DYNAMICS", "MASTERING", "MAIN LIBRARY"],
+      installations: [
+        { format: "AU", scope: "Main Library", path: "/Library/Audio/Plug-Ins/Components/FabFilter Pro-L 2.component", sizeMB: 46 },
+        { format: "VST3", scope: "Main Library", path: "/Library/Audio/Plug-Ins/VST3/FabFilter Pro-L 2.vst3", sizeMB: 46 }
+      ]
+    },
+    {
+      id: "saturn-2",
+      name: "Saturn 2",
+      vendor: "FabFilter",
+      functionType: "Distortion",
+      version: "2.09",
+      updateStatus: "upToDate",
+      latestVersion: "2.09",
+      hubApp: null,
+      hubInstalled: false,
+      arch: "Universal (arm64 / x86_64)",
+      installedDate: "Oct 05, 2025",
+      updatedDate: "Jul 09, 2026",
+      sizeMB: 94,
+      summary: "Multiband tape, tube, and transformer saturation processor with deep modulation matrix.",
+      bundleId: "com.fabfilter.Saturn.2",
+      website: "fabfilter.com",
+      source: "Built-in Catalog",
+      tags: ["DISTORTION", "MULTIBAND", "MAIN LIBRARY"],
+      installations: [
+        { format: "AU", scope: "Main Library", path: "/Library/Audio/Plug-Ins/Components/FabFilter Saturn 2.component", sizeMB: 47 },
+        { format: "VST3", scope: "Main Library", path: "/Library/Audio/Plug-Ins/VST3/FabFilter Saturn 2.vst3", sizeMB: 47 }
+      ]
+    },
+    {
+      id: "valhalla-vintageverb",
+      name: "Valhalla VintageVerb",
+      vendor: "Valhalla DSP",
+      functionType: "Reverb",
+      version: "4.0.5",
+      updateStatus: "unchecked",
+      latestVersion: null,
+      hubApp: null,
+      hubInstalled: false,
+      arch: "Universal (arm64 / x86_64)",
+      installedDate: "Jun 11, 2024",
+      updatedDate: "Oct 29, 2026",
+      sizeMB: 34,
+      summary: "Postmodern hardware-inspired algorithmic reverb covering 1970s, 1980s, and modern halls.",
+      bundleId: "com.valhalladsp.ValhallaVintageVerb",
+      website: "valhalladsp.com",
+      source: "Built-in Catalog",
+      tags: ["REVERB", "FAVE", "MAIN LIBRARY"],
+      installations: [
+        { format: "AU", scope: "Main Library", path: "/Library/Audio/Plug-Ins/Components/ValhallaVintageVerbAU64.component", sizeMB: 17 },
+        { format: "VST3", scope: "Main Library", path: "/Library/Audio/Plug-Ins/VST3/ValhallaVintageVerb.vst3", sizeMB: 17 }
+      ]
+    },
+    {
+      id: "valhalla-delay",
+      name: "Valhalla Delay",
+      vendor: "Valhalla DSP",
+      functionType: "Delay",
+      version: "2.5.1",
+      updateStatus: "update",
+      latestVersion: "3.0.0",
+      hubApp: null,
+      hubInstalled: false,
+      arch: "Universal (arm64 / x86_64)",
+      installedDate: "Jun 11, 2024",
+      updatedDate: "Apr 15, 2026",
+      sizeMB: 32,
+      summary: "Tape, HiFi, BBD, Pitch, Ghost, and Clarity delay engines with built-in diffusion.",
+      bundleId: "com.valhalladsp.ValhallaDelay",
+      website: "valhalladsp.com",
+      source: "Built-in Catalog",
+      tags: ["DELAY", "MAIN LIBRARY"],
+      installations: [
+        { format: "AU", scope: "Main Library", path: "/Library/Audio/Plug-Ins/Components/ValhallaDelayAU64.component", sizeMB: 16 },
+        { format: "VST3", scope: "Main Library", path: "/Library/Audio/Plug-Ins/VST3/ValhallaDelay.vst3", sizeMB: 16 }
+      ]
+    },
+    {
+      id: "kontakt-8",
+      name: "Kontakt 8",
+      vendor: "Native Instruments",
+      functionType: "Sampler",
+      version: "8.1.0",
+      updateStatus: "upToDate",
+      latestVersion: "8.1.0",
+      hubApp: "Native Access",
+      hubInstalled: true,
+      arch: "Universal (arm64 / x86_64)",
+      installedDate: "Sep 22, 2025",
+      updatedDate: "Nov 18, 2026",
+      sizeMB: 1640,
+      summary: "Flagship multi-instrument sampling platform with Chords, Phrases, and Leap tools.",
+      bundleId: "com.native-instruments.Kontakt8",
+      website: "native-instruments.com",
+      source: "Built-in Catalog",
+      tags: ["SAMPLER", "EXTERNAL: STUDIO SSD", "STANDALONE"],
+      installations: [
+        { format: "AU", scope: "Main Library", path: "/Library/Audio/Plug-Ins/Components/Kontakt 8.component", sizeMB: 410 },
+        { format: "VST3", scope: "Main Library", path: "/Library/Audio/Plug-Ins/VST3/Kontakt 8.vst3", sizeMB: 410 },
+        { format: "Standalone", scope: "External: Studio SSD", path: "/Volumes/Studio SSD/Audio/Kontakt 8.app", sizeMB: 820 }
+      ]
+    },
+    {
+      id: "massive-x",
+      name: "Massive X",
+      vendor: "Native Instruments",
+      functionType: "Synthesizer",
+      version: "1.4.5",
+      updateStatus: "unchecked",
+      latestVersion: null,
+      hubApp: "Native Access",
+      hubInstalled: true,
+      arch: "Universal (arm64 / x86_64)",
+      installedDate: "Sep 22, 2025",
+      updatedDate: "Aug 11, 2026",
+      sizeMB: 780,
+      summary: "Dual-wavetable flagship synthesizer with patchable modular routing and performer lanes.",
+      bundleId: "com.native-instruments.MassiveX",
+      website: "native-instruments.com",
+      source: "Built-in Catalog",
+      tags: ["SYNTHESIZER", "EXTERNAL: STUDIO SSD"],
+      installations: [
+        { format: "AU", scope: "Main Library", path: "/Library/Audio/Plug-Ins/Components/Massive X.component", sizeMB: 390 },
+        { format: "VST3", scope: "External: Studio SSD", path: "/Volumes/Studio SSD/Plug-Ins/VST3/Massive X.vst3", sizeMB: 390 }
+      ]
+    },
+    {
+      id: "korvpressor",
+      name: "Korvpressor",
+      vendor: "Klevgrand",
+      functionType: "Dynamics",
+      version: "2.1.4",
+      updateStatus: "upToDate",
+      latestVersion: "2.1.4",
+      hubApp: "Klevgrand",
+      hubInstalled: true,
+      arch: "Universal (arm64 / x86_64)",
+      installedDate: "May 03, 2025",
+      updatedDate: "Oct 04, 2026",
+      sizeMB: 38,
+      summary: "Adaptive transparent bus and vocal compressor with integrated 3-band EQ stage.",
+      bundleId: "se.klevgrand.korvpressor",
+      website: "klevgrand.com",
+      source: "Built-in Catalog",
+      tags: ["DYNAMICS", "USER LIBRARY"],
+      installations: [
+        { format: "AU", scope: "User Library", path: "~/Library/Audio/Plug-Ins/Components/Korvpressor.component", sizeMB: 19 },
+        { format: "VST3", scope: "User Library", path: "~/Library/Audio/Plug-Ins/VST3/Korvpressor.vst3", sizeMB: 19 }
+      ]
+    },
+    {
+      id: "reamp",
+      name: "REAMP",
+      vendor: "Klevgrand",
+      functionType: "Distortion",
+      version: "1.3.0",
+      updateStatus: "unchecked",
+      latestVersion: null,
+      hubApp: "Klevgrand",
+      hubInstalled: true,
+      arch: "Universal (arm64 / x86_64)",
+      installedDate: "May 03, 2025",
+      updatedDate: "Jul 27, 2026",
+      sizeMB: 44,
+      summary: "Spectral analog gear modeler reproducing cassette, reel-to-reel, and tube warmth.",
+      bundleId: "se.klevgrand.reamp",
+      website: "klevgrand.com",
+      source: "Built-in Catalog",
+      tags: ["DISTORTION", "TAPE", "USER LIBRARY"],
+      installations: [
+        { format: "AU", scope: "User Library", path: "~/Library/Audio/Plug-Ins/Components/REAMP.component", sizeMB: 22 },
+        { format: "VST3", scope: "User Library", path: "~/Library/Audio/Plug-Ins/VST3/REAMP.vst3", sizeMB: 22 }
+      ]
+    },
+    {
+      id: "serum",
+      name: "Serum",
+      vendor: "Xfer Records",
+      functionType: "Synthesizer",
+      version: "1.368",
+      updateStatus: "update",
+      latestVersion: "2.0.1",
+      hubApp: null,
+      hubInstalled: false,
+      arch: "Universal (arm64 / x86_64)",
+      installedDate: "Jan 10, 2024",
+      updatedDate: "Feb 19, 2026",
+      sizeMB: 268,
+      summary: "Ultra-clean wavetable synthesizer with custom table editor and integrated FX rack.",
+      bundleId: "com.xferrecords.Serum",
+      website: "xferrecords.com",
+      source: "Built-in Catalog",
+      tags: ["SYNTHESIZER", "FAVE", "MAIN LIBRARY"],
+      installations: [
+        { format: "AU", scope: "Main Library", path: "/Library/Audio/Plug-Ins/Components/Serum.component", sizeMB: 134 },
+        { format: "VST3", scope: "Main Library", path: "/Library/Audio/Plug-Ins/VST3/Serum.vst3", sizeMB: 134 }
+      ]
+    },
+    {
+      id: "pigments-6",
+      name: "Pigments 6",
+      vendor: "Arturia",
+      functionType: "Synthesizer",
+      version: "6.0.2",
+      updateStatus: "upToDate",
+      latestVersion: "6.0.2",
+      hubApp: "Arturia Software Center",
+      hubInstalled: true,
+      arch: "Universal (arm64 / x86_64)",
+      installedDate: "Dec 01, 2025",
+      updatedDate: "Dec 18, 2026",
+      sizeMB: 910,
+      summary: "Polychrome multi-engine synthesizer combining modal, granular, harmonic, and analog engines.",
+      bundleId: "com.arturia.Pigments",
+      website: "arturia.com",
+      source: "Built-in Catalog",
+      tags: ["SYNTHESIZER", "EXTERNAL: STUDIO SSD", "STANDALONE"],
+      installations: [
+        { format: "AU", scope: "Main Library", path: "/Library/Audio/Plug-Ins/Components/Pigments.component", sizeMB: 295 },
+        { format: "VST3", scope: "Main Library", path: "/Library/Audio/Plug-Ins/VST3/Pigments.vst3", sizeMB: 295 },
+        { format: "Standalone", scope: "External: Studio SSD", path: "/Volumes/Studio SSD/Audio/Pigments.app", sizeMB: 320 }
+      ]
+    },
+    {
+      id: "mystery-grain",
+      name: "DriftLab Grain",
+      vendor: "IndieDSP",
+      functionType: "Uncategorized",
+      version: "0.9.4",
+      updateStatus: "unchecked",
+      latestVersion: null,
+      hubApp: null,
+      hubInstalled: false,
+      arch: "Apple Silicon (arm64)",
+      installedDate: "Dec 27, 2026",
+      updatedDate: "Dec 27, 2026",
+      sizeMB: 18,
+      summary: "",
+      bundleId: "io.indiedsp.driftlab",
+      website: null,
+      source: "Uncategorized",
+      tags: ["CLAP", "USER LIBRARY"],
+      installations: [
+        { format: "CLAP", scope: "User Library", path: "~/Library/Audio/Plug-Ins/CLAP/DriftLabGrain.clap", sizeMB: 18 }
+      ]
+    }
+  ]
+};
+
+// ==================== FILTERING & GROUPING HELPERS ====================
+function hasScope(p, keyword) {
+  return p.installations.some(i => i.scope.toLowerCase().includes(keyword));
+}
+function formatsOf(p) {
+  return [...new Set(p.installations.map(i => i.format))];
+}
+function fmtSize(mb) {
+  return mb >= 1000 ? (mb / 1000).toFixed(2) + " GB" : mb + " MB";
+}
+
+function getFilteredPlugins() {
+  const f = state.filter;
+  const scope = document.getElementById("searchScope").value;
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+  let list = state.plugins.filter(p => {
+    if (f.type === "updates") return p.updateStatus === "update";
+    if (f.type === "main") return hasScope(p, "main");
+    if (f.type === "user") return hasScope(p, "user");
+    if (f.type === "external") return hasScope(p, "external");
+    if (f.type === "function") return p.functionType === f.value;
+    if (f.type === "format") return formatsOf(p).includes(f.value);
+    if (f.type === "vendor") return p.vendor === f.value;
+    return true;
+  });
+
+  if (q) {
+    list = list.filter(p => {
+      if (scope === "name") return p.name.toLowerCase().includes(q);
+      if (scope === "vendor") return p.vendor.toLowerCase().includes(q);
+      if (scope === "function") return p.functionType.toLowerCase().includes(q);
+      if (scope === "format") return formatsOf(p).some(fmt => fmt.toLowerCase().includes(q));
+      return (
+        p.name.toLowerCase().includes(q) ||
+        p.vendor.toLowerCase().includes(q) ||
+        p.functionType.toLowerCase().includes(q) ||
+        formatsOf(p).some(fmt => fmt.toLowerCase().includes(q)) ||
+        p.installations.some(i => i.path.toLowerCase().includes(q)) ||
+        p.tags.some(t => t.toLowerCase().includes(q))
+      );
+    });
+  }
+
+  const sort = document.getElementById("sortSelect").value;
+  const statusRank = { update: 0, error: 1, upToDate: 2, unchecked: 3 };
+  list.sort((a, b) => {
+    if (sort === "vendor") return a.vendor.localeCompare(b.vendor) || a.name.localeCompare(b.name);
+    if (sort === "function") return a.functionType.localeCompare(b.functionType) || a.name.localeCompare(b.name);
+    if (sort === "status") return (statusRank[a.updateStatus] ?? 9) - (statusRank[b.updateStatus] ?? 9) || a.name.localeCompare(b.name);
+    if (sort === "size") return b.sizeMB - a.sizeMB;
+    return a.name.localeCompare(b.name);
+  });
+
+  return list;
+}
+
+function getGroupedSections(plugins) {
+  const mode = document.getElementById("groupSelect").value;
+  if (mode === "none") return [{ title: null, items: plugins }];
+
+  const map = new Map();
+  if (mode === "format") {
+    for (const fmt of ALL_FORMATS) {
+      const matching = plugins.filter(p => formatsOf(p).includes(fmt));
+      if (matching.length) map.set(fmt, matching);
+    }
+  } else {
+    for (const p of plugins) {
+      const key = mode === "manufacturer" ? p.vendor : p.functionType;
+      if (!map.has(key)) map.set(key, []);
+      map.get(key).push(p);
+    }
+  }
+
+  return [...map.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([title, items]) => ({ title, items }));
+}
+
+function ledClassFor(status) {
+  if (status === "update") return "led-amber";
+  if (status === "upToDate") return "led-green";
+  if (status === "error") return "led-red";
+  return "led-off";
+}
+
+function viewHeadingText() {
+  const f = state.filter;
+  if (f.type === "all") return "All Plugins";
+  if (f.type === "updates") return "Updates Available";
+  if (f.type === "main") return "Main Library";
+  if (f.type === "user") return "User Library";
+  if (f.type === "external") return "External — Studio SSD";
+  return f.value;
+}
+
+// ==================== RENDER SIDEBAR ====================
+function renderSidebar() {
+  const nav = document.getElementById("sidebarNav");
+  const updatesCount = state.plugins.filter(p => p.updateStatus === "update").length;
+
+  const isAct = (type, value = null) => state.filter.type === type && state.filter.value === value;
+  const rowCls = (active) =>
+    `w-full flex items-center justify-between px-2.5 py-[7px] rounded-[5px] transition-colors text-left ${
+      active ? "bg-[#1e1e22] text-[#e8e8ed] font-semibold" : "text-[#8f8f99] hover:text-[#d4d4dc] hover:bg-[#17171b]"
+    }`;
+
+  const dotGrid = (active) => `
+    <span class="grid grid-cols-3 gap-[1.5px] w-3 h-3 shrink-0">
+      ${Array(9).fill(`<span class="w-[2.5px] h-[2.5px] ${active ? 'bg-[#e8e8ed]' : 'bg-[#8f8f99]'}"></span>`).join("")}
+    </span>`;
+
+  const presentFunctions = [...new Set(state.plugins.map(p => p.functionType))].sort();
+  const vendors = [...new Set(state.plugins.map(p => p.vendor))].sort();
+
+  let html = `
+    <button onclick="setFilter('all')" class="${rowCls(isAct('all'))}">
+      <span class="flex items-center gap-2.5 min-w-0">${dotGrid(isAct('all'))}<span class="truncate">All Plugins</span></span>
+      <span class="font-mono-tech text-[11px] text-[#5d5d67]">${state.plugins.length}</span>
+    </button>
+
+    <button onclick="setFilter('updates')" class="${rowCls(isAct('updates'))}">
+      <span class="flex items-center gap-2.5 min-w-0">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"/></svg>
+        <span class="truncate">Updates Available</span>
+      </span>
+      ${updatesCount > 0 ? `<span class="font-mono-tech text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#f59e0b]/15 text-[#f59e0b] border border-[#f59e0b]/35">${updatesCount}</span>` : ""}
+    </button>
+
+    <button onclick="setFilter('main')" class="${rowCls(isAct('main'))}">
+      <span class="flex items-center gap-2.5 min-w-0">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 14h18"/></svg>
+        <span class="truncate">Main Library</span>
+      </span>
+      <span class="font-mono-tech text-[11px] text-[#5d5d67]">${state.plugins.filter(p => hasScope(p, 'main')).length}</span>
+    </button>
+
+    <button onclick="setFilter('user')" class="${rowCls(isAct('user'))}">
+      <span class="flex items-center gap-2.5 min-w-0">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        <span class="truncate">User Library</span>
+      </span>
+      <span class="font-mono-tech text-[11px] text-[#5d5d67]">${state.plugins.filter(p => hasScope(p, 'user')).length}</span>
+    </button>
+
+    <button onclick="setFilter('external')" class="${rowCls(isAct('external'))}">
+      <span class="flex items-center gap-2.5 min-w-0">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="17" cy="12" r="1" fill="currentColor"/></svg>
+        <span class="truncate">External — Studio SSD</span>
+      </span>
+      <span class="led-dot ${state.externalDriveConnected ? 'led-green' : 'led-amber'} w-2 h-2 shrink-0"></span>
+    </button>
+
+    <div class="pt-4 pb-1.5 px-2.5 text-[10px] font-mono-tech font-semibold tracking-[0.12em] text-[#5d5d67]">FUNCTIONS</div>
+    ${presentFunctions.map(fn => {
+      const cnt = state.plugins.filter(p => p.functionType === fn).length;
+      const act = isAct("function", fn);
+      return `
+        <button onclick="setFilter('function', '${fn.replace(/'/g, "\\'")}')" class="${rowCls(act)} py-[5px]">
+          <span class="flex items-center gap-2.5 pl-1 min-w-0">
+            <span class="w-1 h-1 rounded-full ${act ? 'bg-[#e8e8ed]' : 'bg-[#5d5d67]'} shrink-0"></span>
+            <span class="truncate">${fn}</span>
+          </span>
+          <span class="font-mono-tech text-[11px] text-[#5d5d67]">${cnt}</span>
+        </button>`;
+    }).join("")}
+
+    <div class="pt-4 pb-1.5 px-2.5 text-[10px] font-mono-tech font-semibold tracking-[0.12em] text-[#5d5d67]">FORMATS</div>
+    ${ALL_FORMATS.map(fmt => {
+      const cnt = state.plugins.filter(p => formatsOf(p).includes(fmt)).length;
+      const act = isAct("format", fmt);
+      return `
+        <button onclick="setFilter('format', '${fmt}')" class="${rowCls(act)} py-[5px]">
+          <span class="flex items-center gap-2.5 pl-1 min-w-0">
+            <span class="w-1 h-1 rounded-full ${act ? 'bg-[#e8e8ed]' : 'bg-[#5d5d67]'} shrink-0"></span>
+            <span class="truncate">${fmt}</span>
+          </span>
+          <span class="font-mono-tech text-[11px] text-[#5d5d67]">${cnt}</span>
+        </button>`;
+    }).join("")}
+
+    <div class="pt-4 pb-1.5 px-2.5 text-[10px] font-mono-tech font-semibold tracking-[0.12em] text-[#5d5d67]">VENDORS (${vendors.length})</div>
+    ${vendors.map(v => {
+      const cnt = state.plugins.filter(p => p.vendor === v).length;
+      const act = isAct("vendor", v);
+      return `
+        <button onclick="setFilter('vendor', '${v.replace(/'/g, "\\'")}')" class="${rowCls(act)} py-[5px]">
+          <span class="flex items-center gap-2.5 pl-1 min-w-0">
+            <span class="w-1 h-1 rounded-full ${act ? 'bg-[#e8e8ed]' : 'bg-[#5d5d67]'} shrink-0"></span>
+            <span class="truncate">${v}</span>
+          </span>
+          <span class="font-mono-tech text-[11px] text-[#5d5d67]">${cnt}</span>
+        </button>`;
+    }).join("")}
+  `;
+
+  nav.innerHTML = html;
+}
+
+// ==================== RENDER CANVAS (RACK GRID / COMPACT LIST) ====================
+function renderCanvas() {
+  const plugins = getFilteredPlugins();
+  document.getElementById("viewTitle").textContent = viewHeadingText();
+  document.getElementById("viewCount").textContent = `[${plugins.length}]`;
+
+  const btnGrid = document.getElementById("btnGridView");
+  const btnList = document.getElementById("btnListView");
+  btnGrid.className = `w-7 h-[26px] flex items-center justify-center transition-colors ${state.viewMode === "grid" ? "bg-[#4b55f6] text-white" : "bg-[#050507] text-[#8f8f99] hover:text-white"}`;
+  btnList.className = `w-7 h-[26px] flex items-center justify-center transition-colors ${state.viewMode === "list" ? "bg-[#4b55f6] text-white" : "bg-[#050507] text-[#8f8f99] hover:text-white"}`;
+
+  const canvas = document.getElementById("pluginCanvas");
+  if (!plugins.length) {
+    canvas.innerHTML = `
+      <div class="h-full min-h-[280px] flex flex-col items-center justify-center text-center gap-3 py-16">
+        <div class="opacity-60">${renderUKPlugSVG(48, true)}</div>
+        <div class="text-xs font-mono-tech font-bold tracking-[0.12em] text-[#e8e8ed]">NO PLUGINS MATCH</div>
+        <p class="text-xs text-[#8f8f99] max-w-xs">Adjust your search query or pick another library filter from the sidebar.</p>
+        <button onclick="resetFilters()" class="hw-btn px-3.5 py-1.5 text-xs font-medium mt-1">Show All Plugins</button>
+      </div>`;
+    return;
+  }
+
+  const sections = getGroupedSections(plugins);
+  canvas.innerHTML = sections.map(sec => {
+    const header = sec.title ? `
+      <div class="flex items-center justify-between px-3 py-1.5 rounded-[4px] bg-[#101013] border border-[#1e1e24] mb-2.5">
+        <span class="text-xs italic text-[#8f8f99]">${sec.title}</span>
+        <span class="font-mono-tech text-[11px] text-[#5d5d67]">${sec.items.length}</span>
+      </div>` : "";
+
+    if (state.viewMode === "grid") {
+      const cards = sec.items.map(p => {
+        const sel = state.selectedId === p.id;
+        const extIcon = hasScope(p, "external")
+          ? `<span title="External Drive: Studio SSD" class="text-[10px] font-mono-tech ${sel ? 'text-white/80' : 'text-[#f59e0b]'}">• SSD</span>`
+          : "";
+        return `
+          <button onclick="selectPlugin('${p.id}')" class="rack-card ${sel ? "selected" : ""} relative rounded-[6px] h-[84px] px-4 py-3.5 text-left flex flex-col justify-center overflow-hidden">
+            <span class="led-dot ${ledClassFor(p.updateStatus)} w-2 h-2 absolute top-3 right-3"></span>
+            <div class="text-[13.5px] font-extrabold tracking-[0.03em] uppercase truncate pr-5 ${sel ? 'text-white' : 'text-[#e8e8ed]'}">${p.name}</div>
+            <div class="flex items-center gap-1.5 mt-1 text-xs truncate ${sel ? 'text-white/80' : 'text-[#8f8f99]'}">
+              <span class="truncate">${p.vendor}</span>
+              ${extIcon}
+            </div>
+          </button>`;
+      }).join("");
+      return `<div>${header}<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">${cards}</div></div>`;
+    } else {
+      const rows = sec.items.map(p => {
+        const sel = state.selectedId === p.id;
+        const fmts = formatsOf(p).map(f =>
+          `<span class="font-mono-tech text-[10px] px-1.5 py-0.5 rounded-[3px] ${sel ? 'bg-black/25 text-white' : 'bg-[#050507] text-[#8f8f99] border border-[#1e1e24]'}">${f}</span>`
+        ).join("");
+        return `
+          <button onclick="selectPlugin('${p.id}')" class="rack-card ${sel ? "selected" : ""} w-full rounded-[5px] px-3 py-2.5 flex items-center gap-3 text-left">
+            <span class="led-dot ${ledClassFor(p.updateStatus)} w-2 h-2 shrink-0"></span>
+            <span class="text-xs font-bold uppercase tracking-wide truncate min-w-[130px] flex-1 ${sel ? 'text-white' : 'text-[#e8e8ed]'}">${p.name}</span>
+            <span class="hidden sm:inline text-xs truncate w-32 ${sel ? 'text-white/80' : 'text-[#8f8f99]'}">${p.vendor}</span>
+            <span class="hidden md:inline font-mono-tech text-[11px] uppercase truncate w-28 ${sel ? 'text-white/75' : 'text-[#5d5d67]'}">${p.functionType}</span>
+            <span class="flex items-center gap-1 shrink-0">${fmts}</span>
+            <span class="font-mono-tech text-[11px] w-14 text-right shrink-0 ${sel ? 'text-white/85' : 'text-[#5d5d67]'}">v${p.version}</span>
+          </button>`;
+      }).join("");
+      return `<div>${header}<div class="space-y-1.5">${rows}</div></div>`;
+    }
+  }).join("");
+}
+
+// ==================== RENDER INSPECTOR (#09090B) ====================
+function renderInspector() {
+  const panel = document.getElementById("inspectorPanel");
+  const p = state.plugins.find(x => x.id === state.selectedId);
+
+  if (!p) {
+    panel.classList.add("hidden");
+    return;
+  }
+  panel.classList.remove("hidden");
+
+  const updateNote = p.updateStatus === "update"
+    ? `<span class="text-[#f59e0b] font-semibold ml-1.5">(UPDATE → ${p.latestVersion})</span>`
+    : p.updateStatus === "upToDate"
+      ? `<span class="text-[#22c55e] ml-1.5">(LATEST)</span>`
+      : p.updateStatus === "error"
+        ? `<span class="text-[#f06b6b] ml-1.5">(CHECK FAILED)</span>`
+        : "";
+
+  const fmtsStr = formatsOf(p).join("  ");
+  const primaryPath = p.installations[0]?.path || "";
+
+  const tagsHtml = p.tags.map((t, idx) => `
+    <span class="inline-flex items-center gap-1.5 bg-[#050507] border border-[#25252c] rounded-[3px] px-2 py-1 font-mono-tech text-[11px] text-[#e8e8ed]">
+      <span>${t}</span>
+      <button onclick="removeTag('${p.id}', ${idx})" class="text-[#2b8ae2] hover:text-white leading-none" title="Remove tag">×</button>
+    </span>`).join("");
+
+  const filesHtml = p.installations.map(inst => `
+    <div class="bg-[#050507] border border-[#1e1e24] rounded-[4px] p-2.5 space-y-1.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="font-mono-tech text-[10px] font-semibold px-1.5 py-0.5 rounded-[3px] bg-[#111114] border border-[#25252c] text-[#e8e8ed]">${inst.format}</span>
+          <span class="font-mono-tech text-[10px] px-1.5 py-0.5 rounded-[3px] bg-[#111114] border ${inst.scope.includes('External') ? 'border-[#f59e0b]/40 text-[#f59e0b]' : 'border-[#25252c] text-[#8f8f99]'}">${inst.scope.toUpperCase()}</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="font-mono-tech text-[10px] text-[#5d5d67]">${fmtSize(inst.sizeMB)}</span>
+          <button onclick="showToast('Copied: ${inst.path.replace(/'/g, "\\'")}')" title="Copy path" class="text-[#8f8f99] hover:text-[#2b8ae2] text-xs">⧉</button>
+        </div>
+      </div>
+      <div class="font-mono-tech text-[11px] text-[#8f8f99] break-all leading-snug">${inst.path}</div>
+    </div>`).join("");
+
+  const primaryActionLabel = p.updateStatus === "update"
+    ? `Get Update v${p.latestVersion}`
+    : p.hubApp
+      ? `Open ${p.hubApp}`
+      : `Vendor Downloads`;
+
+  panel.innerHTML = `
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-1.5">
+      <button onclick="setFilter('vendor', '${p.vendor.replace(/'/g, "\\'")}')" class="text-xs text-[#8f8f99] hover:text-[#e8e8ed] transition-colors">${p.vendor}</button>
+      <button onclick="closeInspector()" title="Close Inspector" class="text-[#2b8ae2] hover:text-white text-sm font-bold w-6 h-6 flex items-center justify-center rounded hover:bg-[#16161a]">✕</button>
+    </div>
+
+    <h2 class="text-[21px] font-extrabold tracking-[0.03em] uppercase text-[#e8e8ed] leading-tight">${p.name}</h2>
+    <p class="font-mono-tech text-xs text-[#8f8f99] leading-relaxed mt-2 mb-4">
+      ${p.summary || `${p.functionType} plugin by ${p.vendor}. ${p.installations.length} installed format(s) totaling ${fmtSize(p.sizeMB)}.`}
+    </p>
+
+    <!-- INFO Fieldset -->
+    <div class="fieldset-box">
+      <span class="fieldset-legend">INFO</span>
+      <div class="space-y-2 font-mono-tech text-xs">
+        <div class="flex gap-2.5"><span class="text-[#5d5d67] w-[84px] shrink-0">DEVELOPER:</span><span class="text-[#e8e8ed]">${p.vendor}</span></div>
+        <div class="flex gap-2.5"><span class="text-[#5d5d67] w-[84px] shrink-0">VERSION:</span><span class="text-[#e8e8ed]">${p.version}${updateNote}</span></div>
+        <div class="flex gap-2.5"><span class="text-[#5d5d67] w-[84px] shrink-0">FORMATS:</span><span class="text-[#e8e8ed]">${fmtsStr}</span></div>
+        <div class="flex gap-2.5"><span class="text-[#5d5d67] w-[84px] shrink-0">ARCH:</span><span class="text-[#e8e8ed]">${p.arch}</span></div>
+        <div class="flex gap-2.5"><span class="text-[#5d5d67] w-[84px] shrink-0">UPDATED:</span><span class="text-[#e8e8ed]">${p.updatedDate}</span></div>
+        <div class="flex gap-2.5"><span class="text-[#5d5d67] w-[84px] shrink-0">SIZE:</span><span class="text-[#e8e8ed]">${fmtSize(p.sizeMB)}</span></div>
+        <div class="flex gap-2.5"><span class="text-[#5d5d67] w-[84px] shrink-0">PATH:</span><span class="text-[#e8e8ed] break-all">${primaryPath}</span></div>
+        ${p.website ? `<div class="flex gap-2.5"><span class="text-[#5d5d67] w-[84px] shrink-0">WEBSITE:</span><button onclick="showToast('Opening https://${p.website}')" class="text-[#2b8ae2] hover:underline text-left">${p.website}</button></div>` : ""}
+      </div>
+    </div>
+
+    <!-- TAGS & FUNCTION Fieldset -->
+    <div class="fieldset-box mt-5">
+      <span class="fieldset-legend">TAGS &amp; FUNCTION</span>
+      <div class="flex flex-wrap items-center gap-1.5 mb-3">
+        ${tagsHtml}
+        <button onclick="promptAddTag('${p.id}')" title="Add tag" class="w-6 h-6 bg-[#050507] border border-[#25252c] hover:border-[#466eff] rounded-[3px] text-xs font-mono-tech text-[#8f8f99] hover:text-white flex items-center justify-center">+</button>
+      </div>
+      <div class="border-t border-[#1e1e24] pt-2.5 flex items-center gap-2">
+        <select onchange="changeFunctionType('${p.id}', this.value)" class="studio-select flex-1">
+          ${ALL_FUNCTIONS.map(fn => `<option value="${fn}" ${p.functionType === fn ? "selected" : ""}>${fn}</option>`).join("")}
+        </select>
+        <button onclick="autoIdentifyPlugin('${p.id}')" class="hw-btn px-2.5 py-1 text-xs font-medium shrink-0">Auto-Identify</button>
+      </div>
+      <div class="font-mono-tech text-[10px] text-[#5d5d67] mt-2 uppercase">SOURCE: ${p.source}</div>
+    </div>
+
+    <!-- INSTALLED FILES Fieldset -->
+    <div class="fieldset-box mt-5">
+      <span class="fieldset-legend">INSTALLED FILES (${p.installations.length})</span>
+      <div class="space-y-2">${filesHtml}</div>
+    </div>
+
+    <!-- ACTIONS Fieldset -->
+    <div class="fieldset-box mt-5">
+      <span class="fieldset-legend">ACTIONS</span>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="showToast('${primaryActionLabel.replace(/'/g, "\\'")} launched')" class="${p.updateStatus === 'update' ? 'hw-btn-primary' : 'hw-btn'} px-3 py-1.5 text-xs font-medium">${primaryActionLabel}</button>
+        <button onclick="showToast('Revealed ${p.name.replace(/'/g, "\\'")} in Finder')" class="hw-btn px-3 py-1.5 text-xs font-medium">Reveal in Finder</button>
+        <button onclick="openUninstallModal('${p.id}')" class="hw-btn-danger px-3 py-1.5 text-xs font-medium">Remove Plugin</button>
+      </div>
+    </div>
+  `;
+}
+
+// ==================== INTERACTIONS ====================
+function renderFooter() {
+  const totalFiles = state.plugins.reduce((sum, p) => sum + p.installations.length, 0);
+  document.getElementById("footerTotals").textContent = `${state.plugins.length} PLUGINS • ${totalFiles} FILES`;
+  const driveLed = document.getElementById("driveFooterLed");
+  driveLed.className = `led-dot ${state.externalDriveConnected ? "led-green" : "led-amber"} w-1.5 h-1.5`;
+  document.getElementById("driveFooterLabel").textContent = state.externalDriveConnected ? "Studio SSD" : "Studio SSD (Unmounted)";
+}
+
+function render() {
+  renderSidebar();
+  renderCanvas();
+  renderInspector();
+  renderFooter();
+}
+
+function setFilter(type, value = null) {
+  state.filter = { type, value };
+  toggleMobileSidebar(false);
+  render();
+}
+
+function resetFilters() {
+  state.filter = { type: "all", value: null };
+  document.getElementById("searchInput").value = "";
+  document.getElementById("clearSearchBtn").classList.add("hidden");
+  render();
+}
+
+function setViewMode(mode) {
+  state.viewMode = mode;
+  renderCanvas();
+}
+
+function selectPlugin(id) {
+  state.selectedId = id;
+  renderCanvas();
+  renderInspector();
+}
+
+function closeInspector() {
+  state.selectedId = null;
+  renderCanvas();
+  renderInspector();
+}
+
+function onSearchChange() {
+  const val = document.getElementById("searchInput").value;
+  document.getElementById("clearSearchBtn").classList.toggle("hidden", !val);
+  renderCanvas();
+}
+
+function clearSearch() {
+  document.getElementById("searchInput").value = "";
+  document.getElementById("clearSearchBtn").classList.add("hidden");
+  renderCanvas();
+}
+
+function changeFunctionType(id, newType) {
+  const p = state.plugins.find(x => x.id === id);
+  if (!p) return;
+  p.functionType = newType;
+  p.source = "Manual";
+  showToast(`Categorized ${p.name} as ${newType}`);
+  render();
+}
+
+function autoIdentifyPlugin(id) {
+  const p = state.plugins.find(x => x.id === id);
+  if (!p) return;
+  if (p.id === "mystery-grain") {
+    p.functionType = "Delay";
+    p.source = "Online Lookup";
+    p.summary = "Granular micro-delay and pitch-cloud texture processor for ambient sound design.";
+    if (!p.tags.includes("GRANULAR")) p.tags.unshift("GRANULAR");
+    showToast("Identified DriftLab Grain → Delay (Online Lookup)");
+  } else {
+    showToast(`${p.name} verified as ${p.functionType}`);
+  }
+  render();
+}
+
+function removeTag(id, idx) {
+  const p = state.plugins.find(x => x.id === id);
+  if (!p) return;
+  p.tags.splice(idx, 1);
+  renderInspector();
+}
+
+function promptAddTag(id) {
+  const p = state.plugins.find(x => x.id === id);
+  if (!p) return;
+  const presets = ["SECRET WEAPON", "MIX BUS", "VOCALS", "LIVE RIG", "MASTERING"];
+  const next = presets.find(t => !p.tags.includes(t)) || "CUSTOM TAG";
+  p.tags.push(next);
+  showToast(`Added tag "${next}" to ${p.name}`);
+  renderInspector();
+}
+
+function simulateRescan() {
+  const sp = document.getElementById("rescanSpinner");
+  const status = document.getElementById("footerStatus");
+  const led = document.getElementById("footerLed");
+  sp.classList.remove("hidden");
+  led.className = "led-dot led-blue w-1.5 h-1.5 shrink-0";
+  status.textContent = "Scanning /Library/Audio/Plug-Ins, ~/Library & /Volumes/Studio SSD...";
+  setTimeout(() => {
+    sp.classList.add("hidden");
+    led.className = "led-dot led-green w-1.5 h-1.5 shrink-0";
+    status.textContent = `Scan complete — ${state.plugins.length} plugins verified across all libraries`;
+    showToast("Library rescan complete");
+  }, 850);
+}
+
+function simulateCheckUpdates() {
+  const sp = document.getElementById("updatesSpinner");
+  const status = document.getElementById("footerStatus");
+  const led = document.getElementById("footerLed");
+  sp.classList.remove("hidden");
+  led.className = "led-dot led-amber w-1.5 h-1.5 shrink-0";
+  status.textContent = "Querying Sparkle appcasts, public release endpoints & Vendor Hubs...";
+  setTimeout(() => {
+    const proq = state.plugins.find(p => p.id === "pro-q-3");
+    if (proq && proq.updateStatus === "error") {
+      proq.updateStatus = "upToDate";
+      proq.latestVersion = "3.24";
+    }
+    sp.classList.add("hidden");
+    led.className = "led-dot led-green w-1.5 h-1.5 shrink-0";
+    const count = state.plugins.filter(p => p.updateStatus === "update").length;
+    status.textContent = `Update check complete — ${count} updates available`;
+    showToast(`Found ${count} updates available`);
+    render();
+  }, 950);
+}
+
+function toggleExternalDrive() {
+  state.externalDriveConnected = !state.externalDriveConnected;
+  showToast(state.externalDriveConnected ? "Studio SSD mounted" : "Studio SSD disconnected");
+  render();
+}
+
+// ==================== MODALS ====================
+function openModal(id) {
+  document.getElementById(id).classList.remove("hidden");
+  if (id === "settingsModal") renderSettingsTab();
+}
+function closeModal(id) {
+  document.getElementById(id).classList.add("hidden");
+}
+
+function openUninstallModal(id) {
+  const p = state.plugins.find(x => x.id === id);
+  if (!p) return;
+  state.uninstallTargetId = id;
+  document.getElementById("uninstallTitle").textContent = `REMOVE ${p.name.toUpperCase()}`;
+
+  const supportItems = [
+    { label: `${p.name} Preferences`, kind: "PREFERENCES", path: `~/Library/Preferences/${p.bundleId}.plist`, sizeMB: 1, checked: true },
+    { label: `${p.name} User Presets`, kind: "PRESETS", path: `~/Documents/${p.vendor}/${p.name}/Presets`, sizeMB: 6, checked: false, note: "Unchecked by default to protect custom patches." }
+  ];
+
+  const body = document.getElementById("uninstallBody");
+  body.innerHTML = `
+    <div class="fieldset-box" style="background:#0c0c0e;">
+      <span class="fieldset-legend" style="background:#0c0c0e;">PLUGIN &amp; STANDALONE FORMATS</span>
+      <div class="space-y-2">
+        ${p.installations.map((inst, idx) => `
+          <label class="flex items-start gap-2.5 p-2.5 rounded-[4px] bg-[#050507] border border-[#1e1e24] cursor-pointer">
+            <input type="checkbox" checked data-size="${inst.sizeMB}" onchange="updateUninstallSummary()" class="mt-0.5 accent-[#4b55f6] uninstall-cb" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-semibold text-[#e8e8ed]">${p.name}</span>
+                  <span class="font-mono-tech text-[10px] px-1.5 py-0.5 rounded-[3px] bg-[#111114] border border-[#25252c]">${inst.format}</span>
+                  ${inst.scope === 'Main Library' ? '<span class="font-mono-tech text-[10px] px-1.5 py-0.5 rounded-[3px] bg-[#f59e0b]/15 text-[#f59e0b]">ADMIN</span>' : ''}
+                </div>
+                <span class="font-mono-tech text-[11px] text-[#5d5d67]">${fmtSize(inst.sizeMB)}</span>
+              </div>
+              <div class="font-mono-tech text-[11px] text-[#8f8f99] break-all mt-1">${inst.path}</div>
+            </div>
+          </label>`).join("")}
+      </div>
+    </div>
+
+    <div class="fieldset-box" style="background:#0c0c0e;">
+      <span class="fieldset-legend" style="background:#0c0c0e;">SUPPORT FILES &amp; PRESETS</span>
+      <div class="space-y-2">
+        ${supportItems.map(item => `
+          <label class="flex items-start gap-2.5 p-2.5 rounded-[4px] bg-[#050507] border border-[#1e1e24] cursor-pointer">
+            <input type="checkbox" ${item.checked ? "checked" : ""} data-size="${item.sizeMB}" onchange="updateUninstallSummary()" class="mt-0.5 accent-[#4b55f6] uninstall-cb" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-semibold text-[#e8e8ed]">${item.label}</span>
+                  <span class="font-mono-tech text-[10px] px-1.5 py-0.5 rounded-[3px] bg-[#111114] border border-[#25252c] text-[#8f8f99]">${item.kind}</span>
+                </div>
+                <span class="font-mono-tech text-[11px] text-[#5d5d67]">${fmtSize(item.sizeMB)}</span>
+              </div>
+              <div class="font-mono-tech text-[11px] text-[#8f8f99] break-all mt-1">${item.path}</div>
+              ${item.note ? `<div class="font-mono-tech text-[10px] text-[#5d5d67] mt-1">${item.note}</div>` : ""}
+            </div>
+          </label>`).join("")}
+      </div>
+    </div>
+  `;
+
+  updateUninstallSummary();
+  openModal("uninstallModal");
+}
+
+function updateUninstallSummary() {
+  const cbs = [...document.querySelectorAll(".uninstall-cb")];
+  const checked = cbs.filter(c => c.checked);
+  const totalMB = checked.reduce((s, c) => s + Number(c.dataset.size || 0), 0);
+  document.getElementById("uninstallSummary").textContent = `${checked.length} OF ${cbs.length} SELECTED • ${fmtSize(totalMB)}`;
+}
+
+function executeUninstall() {
+  const p = state.plugins.find(x => x.id === state.uninstallTargetId);
+  if (p) {
+    state.plugins = state.plugins.filter(x => x.id !== p.id);
+    state.selectedId = state.plugins[0]?.id || null;
+    showToast(`Moved ${p.name} files safely to Trash (preview)`);
+  }
+  closeModal("uninstallModal");
+  render();
+}
+
+function setSettingsTab(tab) {
+  state.settingsTab = tab;
+  renderSettingsTab();
+}
+
+function renderSettingsTab() {
+  ["drives", "lookup", "hubs"].forEach(t => {
+    const el = document.getElementById("tab-" + t);
+    const active = state.settingsTab === t;
+    el.className = `px-3 py-2.5 border-b-2 font-medium transition-colors ${active ? "border-[#4b55f6] text-[#e8e8ed]" : "border-transparent text-[#8f8f99] hover:text-white"}`;
+  });
+
+  const body = document.getElementById("settingsTabBody");
+  if (state.settingsTab === "drives") {
+    body.innerHTML = `
+      <div class="space-y-2.5">
+        <div class="font-mono-tech text-[10px] tracking-[0.1em] text-[#5d5d67] uppercase">macOS Scan Roots</div>
+        <label class="flex items-center justify-between p-2.5 rounded-[4px] bg-[#050507] border border-[#1e1e24]">
+          <span>Main Library <span class="font-mono-tech text-[#5d5d67]">(/Library/Audio/Plug-Ins)</span></span>
+          <input type="checkbox" checked class="accent-[#4b55f6]" />
+        </label>
+        <label class="flex items-center justify-between p-2.5 rounded-[4px] bg-[#050507] border border-[#1e1e24]">
+          <span>User Library <span class="font-mono-tech text-[#5d5d67]">(~/Library/Audio/Plug-Ins)</span></span>
+          <input type="checkbox" checked class="accent-[#4b55f6]" />
+        </label>
+        <label class="flex items-center justify-between p-2.5 rounded-[4px] bg-[#050507] border border-[#1e1e24]">
+          <span>Include CLAP &amp; AAX Formats</span>
+          <input type="checkbox" checked class="accent-[#4b55f6]" />
+        </label>
+      </div>
+      <div class="space-y-2 pt-2">
+        <div class="font-mono-tech text-[10px] tracking-[0.1em] text-[#5d5d67] uppercase">External Volume</div>
+        <div class="flex items-center justify-between p-3 rounded-[4px] bg-[#050507] border border-[#1e1e24]">
+          <div>
+            <div class="font-semibold text-[#e8e8ed]">Studio SSD</div>
+            <div class="font-mono-tech text-[11px] text-[#8f8f99]">/Volumes/Studio SSD</div>
+          </div>
+          <button onclick="toggleExternalDrive(); renderSettingsTab();" class="hw-btn px-3 py-1 text-xs">
+            ${state.externalDriveConnected ? "Simulate Unmount" : "Simulate Mount"}
+          </button>
+        </div>
+      </div>`;
+  } else if (state.settingsTab === "lookup") {
+    body.innerHTML = `
+      <div class="space-y-3">
+        <div class="font-mono-tech text-[10px] tracking-[0.1em] text-[#5d5d67] uppercase">Automatic Categorization</div>
+        <div class="p-3 rounded-[4px] bg-[#050507] border border-[#1e1e24] space-y-2.5">
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-[#8f8f99]">Lookup Provider</span>
+            <select class="studio-select">
+              <option>No-Key Web Metadata</option>
+              <option>Gemini API (Optional)</option>
+              <option>Local Ollama Endpoint</option>
+            </select>
+          </div>
+          <p class="font-mono-tech text-[11px] text-[#5d5d67]">Classifies unrecognized plugins from bundle metadata first, falling back to cached online lookup.</p>
+        </div>
+      </div>`;
+  } else {
+    const hubs = [
+      { name: "BLEASS Manager", vendor: "BLEASS", installed: true },
+      { name: "Native Access", vendor: "Native Instruments", installed: true },
+      { name: "Arturia Software Center", vendor: "Arturia", installed: true },
+      { name: "Soundtoys Hub", vendor: "Soundtoys", installed: true },
+      { name: "Klevgrand", vendor: "Klevgrand", installed: true },
+      { name: "Waves Central", vendor: "Waves", installed: false }
+    ];
+    body.innerHTML = `
+      <div class="space-y-2">
+        ${hubs.map(h => `
+          <div class="flex items-center justify-between p-2.5 rounded-[4px] bg-[#050507] border border-[#1e1e24]">
+            <div class="flex items-center gap-2.5">
+              <span class="led-dot ${h.installed ? 'led-green' : 'led-off'} w-2 h-2"></span>
+              <div>
+                <div class="font-semibold text-[#e8e8ed]">${h.name}</div>
+                <div class="font-mono-tech text-[11px] text-[#5d5d67]">${h.vendor}</div>
+              </div>
+            </div>
+            <button onclick="showToast('${h.installed ? 'Launching ' + h.name : 'Opening ' + h.vendor + ' downloads'}')" class="hw-btn px-2.5 py-1 text-xs">
+              ${h.installed ? "Open" : "Download"}
+            </button>
+          </div>`).join("")}
+      </div>`;
+  }
+}
+
+function toggleMobileSidebar(open) {
+  const sb = document.getElementById("sidebar");
+  const bd = document.getElementById("sidebarBackdrop");
+  if (open) {
+    sb.classList.remove("-translate-x-full");
+    bd.classList.remove("hidden");
+  } else {
+    sb.classList.add("-translate-x-full");
+    bd.classList.add("hidden");
+  }
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
+}
+
+// ==================== BOOT ====================
+document.getElementById("sidebarLogoSlot").innerHTML = renderUKPlugSVG(30, false);
+document.getElementById("uninstallLogoSlot").innerHTML = renderUKPlugSVG(32, false);
+document.getElementById("settingsLogoSlot").innerHTML = renderUKPlugSVG(26, false);
+document.getElementById("largeLogoSlot").innerHTML = renderUKPlugSVG(132, true);
+document.getElementById("logoSizesPreview").innerHTML =
+  renderUKPlugSVG(16, false) + renderUKPlugSVG(24, false) + renderUKPlugSVG(36, true);
+
+render();
+</script>
+</body>
+</html>

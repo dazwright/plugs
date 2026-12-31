@@ -1,0 +1,496 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B00000010000000000000001 /* PluginFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000010000000000000001 /* PluginFormat.swift */; };
+		B00000020000000000000001 /* PluginFunctionType.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000020000000000000001 /* PluginFunctionType.swift */; };
+		B00000030000000000000001 /* PluginLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000030000000000000001 /* PluginLocation.swift */; };
+		B00000040000000000000001 /* AudioPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000040000000000000001 /* AudioPlugin.swift */; };
+		B00000050000000000000001 /* ManufacturerInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000050000000000000001 /* ManufacturerInfo.swift */; };
+		B00000060000000000000001 /* UninstallPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000060000000000000001 /* UninstallPlan.swift */; };
+		B00000070000000000000001 /* SemanticVersion.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000070000000000000001 /* SemanticVersion.swift */; };
+		B00000080000000000000001 /* VolumeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000080000000000000001 /* VolumeManager.swift */; };
+		B00000090000000000000001 /* PluginMetadataReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000090000000000000001 /* PluginMetadataReader.swift */; };
+		B00000100000000000000001 /* PluginScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000100000000000000001 /* PluginScanner.swift */; };
+		B00000110000000000000001 /* PersistenceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000110000000000000001 /* PersistenceStore.swift */; };
+		B00000120000000000000001 /* ManufacturerRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000120000000000000001 /* ManufacturerRegistry.swift */; };
+		B00000130000000000000001 /* FunctionClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000130000000000000001 /* FunctionClassifier.swift */; };
+		B00000140000000000000001 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000140000000000000001 /* UpdateChecker.swift */; };
+		B00000150000000000000001 /* PluginUninstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000150000000000000001 /* PluginUninstaller.swift */; };
+		B00000160000000000000001 /* PlugsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000160000000000000001 /* PlugsViewModel.swift */; };
+		B00000170000000000000001 /* Badges.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000170000000000000001 /* Badges.swift */; };
+		B00000180000000000000001 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000180000000000000001 /* SidebarView.swift */; };
+		B00000190000000000000001 /* PluginListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000190000000000000001 /* PluginListView.swift */; };
+		B00000200000000000000001 /* PluginDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000200000000000000001 /* PluginDetailView.swift */; };
+		B00000210000000000000001 /* UninstallSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000210000000000000001 /* UninstallSheetView.swift */; };
+		B00000220000000000000001 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000220000000000000001 /* SettingsView.swift */; };
+		B00000230000000000000001 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000230000000000000001 /* ContentView.swift */; };
+		B00000240000000000000001 /* PlugsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000240000000000000001 /* PlugsApp.swift */; };
+		B00000250000000000000001 /* PlugsCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000250000000000000001 /* PlugsCoreTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D00000010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A00000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 300000010000000000000001;
+			remoteInfo = Plugs;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		F00000010000000000000001 /* PluginFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginFormat.swift; sourceTree = "<group>"; };
+		F00000020000000000000001 /* PluginFunctionType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginFunctionType.swift; sourceTree = "<group>"; };
+		F00000030000000000000001 /* PluginLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginLocation.swift; sourceTree = "<group>"; };
+		F00000040000000000000001 /* AudioPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlugin.swift; sourceTree = "<group>"; };
+		F00000050000000000000001 /* ManufacturerInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManufacturerInfo.swift; sourceTree = "<group>"; };
+		F00000060000000000000001 /* UninstallPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UninstallPlan.swift; sourceTree = "<group>"; };
+		F00000070000000000000001 /* SemanticVersion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SemanticVersion.swift; sourceTree = "<group>"; };
+		F00000080000000000000001 /* VolumeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VolumeManager.swift; sourceTree = "<group>"; };
+		F00000090000000000000001 /* PluginMetadataReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginMetadataReader.swift; sourceTree = "<group>"; };
+		F00000100000000000000001 /* PluginScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginScanner.swift; sourceTree = "<group>"; };
+		F00000110000000000000001 /* PersistenceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceStore.swift; sourceTree = "<group>"; };
+		F00000120000000000000001 /* ManufacturerRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManufacturerRegistry.swift; sourceTree = "<group>"; };
+		F00000130000000000000001 /* FunctionClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FunctionClassifier.swift; sourceTree = "<group>"; };
+		F00000140000000000000001 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
+		F00000150000000000000001 /* PluginUninstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginUninstaller.swift; sourceTree = "<group>"; };
+		F00000160000000000000001 /* PlugsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlugsViewModel.swift; sourceTree = "<group>"; };
+		F00000170000000000000001 /* Badges.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Badges.swift; sourceTree = "<group>"; };
+		F00000180000000000000001 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		F00000190000000000000001 /* PluginListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginListView.swift; sourceTree = "<group>"; };
+		F00000200000000000000001 /* PluginDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PluginDetailView.swift; sourceTree = "<group>"; };
+		F00000210000000000000001 /* UninstallSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UninstallSheetView.swift; sourceTree = "<group>"; };
+		F00000220000000000000001 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F00000230000000000000001 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		F00000240000000000000001 /* PlugsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlugsApp.swift; sourceTree = "<group>"; };
+		F00000250000000000000001 /* PlugsCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlugsCoreTests.swift; sourceTree = "<group>"; };
+		F00000260000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F00000270000000000000001 /* Plugs.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Plugs.entitlements; sourceTree = "<group>"; };
+		200000010000000000000001 /* Plugs.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Plugs.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		200000020000000000000001 /* PlugsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PlugsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E00000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E00000020000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		100000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				100000020000000000000001 /* Sources */,
+				100000090000000000000001 /* Resources */,
+				100000100000000000000001 /* Tests */,
+				100000110000000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		100000020000000000000001 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				100000030000000000000001 /* PlugsCore */,
+				100000080000000000000001 /* PlugsApp */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		100000030000000000000001 /* PlugsCore */ = {
+			isa = PBXGroup;
+			children = (
+				100000040000000000000001 /* Models */,
+				100000050000000000000001 /* Services */,
+				100000060000000000000001 /* ViewModels */,
+				100000070000000000000001 /* Views */,
+			);
+			path = PlugsCore;
+			sourceTree = "<group>";
+		};
+		100000040000000000000001 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F00000010000000000000001 /* PluginFormat.swift */,
+				F00000020000000000000001 /* PluginFunctionType.swift */,
+				F00000030000000000000001 /* PluginLocation.swift */,
+				F00000040000000000000001 /* AudioPlugin.swift */,
+				F00000050000000000000001 /* ManufacturerInfo.swift */,
+				F00000060000000000000001 /* UninstallPlan.swift */,
+				F00000070000000000000001 /* SemanticVersion.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		100000050000000000000001 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				F00000080000000000000001 /* VolumeManager.swift */,
+				F00000090000000000000001 /* PluginMetadataReader.swift */,
+				F00000100000000000000001 /* PluginScanner.swift */,
+				F00000110000000000000001 /* PersistenceStore.swift */,
+				F00000120000000000000001 /* ManufacturerRegistry.swift */,
+				F00000130000000000000001 /* FunctionClassifier.swift */,
+				F00000140000000000000001 /* UpdateChecker.swift */,
+				F00000150000000000000001 /* PluginUninstaller.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		100000060000000000000001 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				F00000160000000000000001 /* PlugsViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		100000070000000000000001 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				100000120000000000000001 /* Components */,
+				F00000180000000000000001 /* SidebarView.swift */,
+				F00000190000000000000001 /* PluginListView.swift */,
+				F00000200000000000000001 /* PluginDetailView.swift */,
+				F00000210000000000000001 /* UninstallSheetView.swift */,
+				F00000220000000000000001 /* SettingsView.swift */,
+				F00000230000000000000001 /* ContentView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		100000120000000000000001 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				F00000170000000000000001 /* Badges.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		100000080000000000000001 /* PlugsApp */ = {
+			isa = PBXGroup;
+			children = (
+				F00000240000000000000001 /* PlugsApp.swift */,
+			);
+			path = PlugsApp;
+			sourceTree = "<group>";
+		};
+		100000090000000000000001 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F00000260000000000000001 /* Info.plist */,
+				F00000270000000000000001 /* Plugs.entitlements */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		100000100000000000000001 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				100000130000000000000001 /* PlugsTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		100000130000000000000001 /* PlugsTests */ = {
+			isa = PBXGroup;
+			children = (
+				F00000250000000000000001 /* PlugsCoreTests.swift */,
+			);
+			path = PlugsTests;
+			sourceTree = "<group>";
+		};
+		100000110000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				200000010000000000000001 /* Plugs.app */,
+				200000020000000000000001 /* PlugsTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		300000010000000000000001 /* Plugs */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C00000020000000000000001 /* Build configuration list for PBXNativeTarget "Plugs" */;
+			buildPhases = (
+				400000010000000000000001 /* Sources */,
+				E00000010000000000000001 /* Frameworks */,
+				500000010000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Plugs;
+			productName = Plugs;
+			productReference = 200000010000000000000001 /* Plugs.app */;
+			productType = "com.apple.product-type.application";
+		};
+		300000020000000000000001 /* PlugsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C00000030000000000000001 /* Build configuration list for PBXNativeTarget "PlugsTests" */;
+			buildPhases = (
+				400000020000000000000001 /* Sources */,
+				E00000020000000000000001 /* Frameworks */,
+				500000020000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D00000020000000000000001 /* PBXTargetDependency */,
+			);
+			name = PlugsTests;
+			productName = PlugsTests;
+			productReference = 200000020000000000000001 /* PlugsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A00000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+			};
+			buildConfigurationList = C00000010000000000000001 /* Build configuration list for PBXProject "Plugs" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 100000010000000000000001;
+			productRefGroup = 100000110000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				300000010000000000000001 /* Plugs */,
+				300000020000000000000001 /* PlugsTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		500000010000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		500000020000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		400000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000010000000000000001 /* PluginFormat.swift in Sources */,
+				B00000020000000000000001 /* PluginFunctionType.swift in Sources */,
+				B00000030000000000000001 /* PluginLocation.swift in Sources */,
+				B00000040000000000000001 /* AudioPlugin.swift in Sources */,
+				B00000050000000000000001 /* ManufacturerInfo.swift in Sources */,
+				B00000060000000000000001 /* UninstallPlan.swift in Sources */,
+				B00000070000000000000001 /* SemanticVersion.swift in Sources */,
+				B00000080000000000000001 /* VolumeManager.swift in Sources */,
+				B00000090000000000000001 /* PluginMetadataReader.swift in Sources */,
+				B00000100000000000000001 /* PluginScanner.swift in Sources */,
+				B00000110000000000000001 /* PersistenceStore.swift in Sources */,
+				B00000120000000000000001 /* ManufacturerRegistry.swift in Sources */,
+				B00000130000000000000001 /* FunctionClassifier.swift in Sources */,
+				B00000140000000000000001 /* UpdateChecker.swift in Sources */,
+				B00000150000000000000001 /* PluginUninstaller.swift in Sources */,
+				B00000160000000000000001 /* PlugsViewModel.swift in Sources */,
+				B00000170000000000000001 /* Badges.swift in Sources */,
+				B00000180000000000000001 /* SidebarView.swift in Sources */,
+				B00000190000000000000001 /* PluginListView.swift in Sources */,
+				B00000200000000000000001 /* PluginDetailView.swift in Sources */,
+				B00000210000000000000001 /* UninstallSheetView.swift in Sources */,
+				B00000220000000000000001 /* SettingsView.swift in Sources */,
+				B00000230000000000000001 /* ContentView.swift in Sources */,
+				B00000240000000000000001 /* PlugsApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		400000020000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000250000000000000001 /* PlugsCoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D00000020000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 300000010000000000000001 /* Plugs */;
+			targetProxy = D00000010000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		600000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				CURRENT_PROJECT_VERSION = 1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		600000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				CURRENT_PROJECT_VERSION = 1;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		600000030000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Resources/Plugs.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.plugs.AudioPluginManager;
+				PRODUCT_NAME = Plugs;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		600000040000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Resources/Plugs.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				INFOPLIST_FILE = Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.plugs.AudioPluginManager;
+				PRODUCT_NAME = Plugs;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		600000050000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.plugs.AudioPluginManagerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Plugs.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Plugs";
+			};
+			name = Debug;
+		};
+		600000060000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.plugs.AudioPluginManagerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Plugs.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Plugs";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C00000010000000000000001 /* Build configuration list for PBXProject "Plugs" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				600000010000000000000001 /* Debug */,
+				600000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C00000020000000000000001 /* Build configuration list for PBXNativeTarget "Plugs" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				600000030000000000000001 /* Debug */,
+				600000040000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C00000030000000000000001 /* Build configuration list for PBXNativeTarget "PlugsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				600000050000000000000001 /* Debug */,
+				600000060000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A00000010000000000000001 /* Project object */;
+}
