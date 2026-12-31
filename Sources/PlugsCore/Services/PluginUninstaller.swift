@@ -270,7 +270,7 @@ public actor PluginUninstaller {
         return Array(Set(names))
     }
 
-    private func shellQuote(_ path: String) -> String {
+    nonisolated private func shellQuote(_ path: String) -> String {
         "'\(path.replacingOccurrences(of: "'", with: "'\\''"))'"
     }
 }
