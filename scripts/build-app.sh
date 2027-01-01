@@ -10,6 +10,7 @@ RESOURCES_DIR="$CONTENTS_DIR/Resources"
 
 UNIVERSAL=false
 SIGN_IDENTITY="${DEVELOPER_ID_APP:-}"
+KEYCHAIN_PATH="${SIGNING_KEYCHAIN:-}"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -21,9 +22,13 @@ while [[ $# -gt 0 ]]; do
       SIGN_IDENTITY="$2"
       shift 2
       ;;
+    --keychain)
+      KEYCHAIN_PATH="$2"
+      shift 2
+      ;;
     *)
       echo "Unknown option: $1" >&2
-      echo "Usage: $0 [--universal] [--sign \"Developer ID Application: ...\"]" >&2
+      echo "Usage: $0 [--universal] [--sign \"Developer ID Application: ...\"] [--keychain \"/path/to/keychain\"]" >&2
       exit 1
       ;;
   esac
@@ -59,10 +64,16 @@ swift "$ROOT_DIR/scripts/generate-icon.swift" "$RESOURCES_DIR/AppIcon.icns"
 
 if [[ -n "$SIGN_IDENTITY" ]]; then
   echo "==> Signing Plugs.app with '$SIGN_IDENTITY'..."
-  codesign --force --deep --options runtime --timestamp \
-    --sign "$SIGN_IDENTITY" \
-    --entitlements "$ROOT_DIR/Resources/Plugs.entitlements" \
-    "$APP_BUNDLE"
+  CODESIGN_ARGS=(
+    --force --deep --options runtime --timestamp
+    --sign "$SIGN_IDENTITY"
+    --entitlements "$ROOT_DIR/Resources/Plugs.entitlements"
+  )
+  if [[ -n "$KEYCHAIN_PATH" ]]; then
+    CODESIGN_ARGS+=(--keychain "$KEYCHAIN_PATH")
+  fi
+  codesign "${CODESIGN_ARGS[@]}" "$APP_BUNDLE"
+  codesign --verify --deep --strict --verbose=2 "$APP_BUNDLE"
 else
   echo "==> Ad-hoc code signing Plugs.app..."
   codesign --force --deep --sign - \
