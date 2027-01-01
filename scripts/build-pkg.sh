@@ -16,6 +16,7 @@ VERSION="$DEFAULT_VERSION"
 UNIVERSAL=false
 APP_SIGN_IDENTITY="${DEVELOPER_ID_APP:-}"
 INSTALLER_SIGN_IDENTITY="${DEVELOPER_ID_INSTALLER:-}"
+KEYCHAIN_PATH="${SIGNING_KEYCHAIN:-}"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -35,6 +36,10 @@ while [[ $# -gt 0 ]]; do
       INSTALLER_SIGN_IDENTITY="$2"
       shift 2
       ;;
+    --keychain)
+      KEYCHAIN_PATH="$2"
+      shift 2
+      ;;
     -h|--help)
       cat <<EOF
 Usage: $0 [options]
@@ -44,6 +49,7 @@ Options:
   --version <X.Y.Z>                 Override package version (default: $DEFAULT_VERSION)
   --sign-app "<Identity>"           Developer ID Application certificate name
   --sign-installer "<Identity>"     Developer ID Installer certificate name
+  --keychain "<Path>"               Keychain containing signing identities
   -h, --help                        Show this help message
 EOF
       exit 0
@@ -62,6 +68,9 @@ if [[ "$UNIVERSAL" == true ]]; then
 fi
 if [[ -n "$APP_SIGN_IDENTITY" ]]; then
   BUILD_APP_ARGS+=(--sign "$APP_SIGN_IDENTITY")
+fi
+if [[ -n "$KEYCHAIN_PATH" ]]; then
+  BUILD_APP_ARGS+=(--keychain "$KEYCHAIN_PATH")
 fi
 
 "$ROOT_DIR/scripts/build-app.sh" "${BUILD_APP_ARGS[@]}"
@@ -166,11 +175,19 @@ PRODUCTBUILD_ARGS=(
 if [[ -n "$INSTALLER_SIGN_IDENTITY" ]]; then
   echo "==> Building signed installer package with '$INSTALLER_SIGN_IDENTITY'..."
   PRODUCTBUILD_ARGS+=(--sign "$INSTALLER_SIGN_IDENTITY" --timestamp)
+  if [[ -n "$KEYCHAIN_PATH" ]]; then
+    PRODUCTBUILD_ARGS+=(--keychain "$KEYCHAIN_PATH")
+  fi
 else
   echo "==> Building installer package with productbuild..."
 fi
 
 productbuild "${PRODUCTBUILD_ARGS[@]}" "$VERSIONED_PKG"
+
+if [[ -n "$INSTALLER_SIGN_IDENTITY" ]]; then
+  pkgutil --check-signature "$VERSIONED_PKG"
+fi
+
 cp "$VERSIONED_PKG" "$LATEST_PKG"
 
 rm -rf "$PKG_WORK_DIR"
